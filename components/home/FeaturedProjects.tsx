@@ -1,0 +1,116 @@
+import Image from "next/image";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+
+import { projectsData as projects } from "@/data/projects";
+
+export default function FeaturedProjects() {
+  return (
+    <section className="section-padding bg-surface" id="projects">
+      <Container>
+        <ScrollReveal>
+          <SectionHeading
+            label="PORTFOLIO"
+            title="Featured Opportunities"
+            subtitle="Explore selected projects from the Milon Holdings portfolio."
+          />
+        </ScrollReveal>
+
+        {/* Asymmetric grid */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {projects.map((project, index) => (
+            <ScrollReveal
+              key={project.name}
+              delay={index * 100}
+              className={index === 0 ? "md:col-span-2" : ""}
+            >
+              <a
+                href={project.href}
+                className={`group block relative overflow-hidden bg-white border border-border/50 hover:border-secondary/30 transition-all duration-500 ${index === 0 ? "grid grid-cols-1 lg:grid-cols-2" : ""
+                  }`}
+              >
+                {/* Image */}
+                <div
+                  className={`relative overflow-hidden ${index === 0 ? "h-[280px] lg:h-full lg:min-h-[420px]" : "h-[240px]"
+                    }`}
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes={
+                      index === 0
+                        ? "(max-width: 1024px) 100vw, 50vw"
+                        : "(max-width: 768px) 100vw, 50vw"
+                    }
+                  />
+                  {/* Status badge */}
+                  <span className="absolute top-4 left-4 bg-primary/90 text-white text-xs font-body font-medium px-3 py-1.5 tracking-wide">
+                    {project.status}
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="p-6 lg:p-8 flex flex-col justify-center">
+                  <span className="text-xs font-body font-semibold tracking-[0.2em] text-secondary uppercase">
+                    {project.category}
+                  </span>
+                  <h3 className="font-heading text-2xl lg:text-3xl font-semibold text-foreground mt-2 mb-2">
+                    {project.name}
+                  </h3>
+                  <p className="text-sm text-foreground-muted flex items-center gap-1.5 mb-3">
+                    <svg
+                      className="w-3.5 h-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
+                      />
+                    </svg>
+                    {project.location}
+                  </p>
+                  <p className="text-sm text-foreground-muted leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                    <span className="text-base font-semibold text-primary">
+                      {project.price}
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-sm text-secondary font-body font-medium transition-all duration-300 group-hover:gap-3">
+                      View Project
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M17 8l4 4m0 0l-4 4m4-4H3"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </ScrollReveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
