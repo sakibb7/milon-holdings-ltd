@@ -8,12 +8,15 @@ import Footer from "@/components/layout/Footer";
 import PageBanner from "@/components/ui/PageBanner";
 import Container from "@/components/ui/Container";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { projectsData } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { useLanguage } from "@/context/LanguageContext";
 
 const categories = ["All", "PROPERTY / LAND", "LAND SHARE", "HOTEL SHARE"];
 
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const { language } = useLanguage();
+  const projectsData = getProjects(language as "en" | "bn");
 
   const filtered =
     activeCategory === "All"

@@ -1,9 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-
-import { projectsData as projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeaturedProjects() {
+  const { language } = useLanguage();
+  const projects = getProjects(language as "en" | "bn");
+
   return (
     <section className="py-24 bg-white" id="projects">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-20">
