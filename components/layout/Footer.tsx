@@ -1,34 +1,40 @@
-import Container from "@/components/ui/Container";
+"use client";
 
-const footerLinks = {
-  Company: [
-    { label: "About Us", href: "#about" },
-    { label: "Leadership", href: "#" },
-    { label: "Projects", href: "#projects" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#contact" },
-  ],
-  Opportunities: [
-    { label: "Properties", href: "#projects" },
-    { label: "Land Shares", href: "#land-shares" },
-    { label: "Hotel Shares", href: "#hotel-shares" },
-  ],
-  Resources: [
-    { label: "Project Updates", href: "#progress" },
-    { label: "FAQ", href: "#faq" },
-    { label: "News", href: "#" },
-    { label: "Investment Guide", href: "#" },
-  ],
-  Legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms & Conditions", href: "#" },
-    { label: "Disclaimer", href: "#" },
-  ],
-};
+import Link from "next/link";
+import Container from "@/components/ui/Container";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
+  const footerLinks = {
+    [t.footer.titles.company]: [
+      { label: t.footer.links.aboutUs, href: "/about-us" },
+      { label: t.footer.links.leadership, href: "/about-us" },
+      { label: t.footer.links.projects, href: "/projects" },
+      { label: t.footer.links.careers, href: "/contact" },
+      { label: t.footer.links.contact, href: "/contact" },
+    ],
+    [t.footer.titles.opportunities]: [
+      { label: t.footer.links.properties, href: "/projects" },
+      { label: t.footer.links.landShares, href: "/projects" },
+      { label: t.footer.links.hotelShares, href: "/projects" },
+    ],
+    [t.footer.titles.resources]: [
+      { label: t.footer.links.projectUpdates, href: "/projects" },
+      { label: t.footer.links.faq, href: "/#faq" },
+      { label: t.footer.links.news, href: "/about-us" },
+      { label: t.footer.links.investmentGuide, href: "/contact" },
+    ],
+    [t.footer.titles.legal]: [
+      { label: t.footer.links.privacyPolicy, href: "#" },
+      { label: t.footer.links.termsConditions, href: "#" },
+      { label: t.footer.links.disclaimer, href: "#" },
+    ],
+  };
+
   return (
-    <footer className="bg-primary-dark text-white/80" id="contact">
+    <footer className="bg-primary-dark text-white/80" id="footer">
       {/* Gold accent line */}
       <div className="h-[2px] bg-secondary/40" />
 
@@ -43,8 +49,7 @@ export default function Footer() {
                 <span className="font-light text-white/70">HOLDINGS</span>
               </h3>
               <p className="text-sm leading-relaxed text-white/50 mb-6">
-                Premium property, land-share, and hotel-share investment
-                opportunities across Bangladesh.
+                {t.footer.description}
               </p>
               {/* Social links */}
               <div className="flex gap-4">
@@ -75,12 +80,21 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {links.map((link) => (
                     <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-white/50 hover:text-white transition-colors duration-300"
-                      >
-                        {link.label}
-                      </a>
+                      {link.href.startsWith("#") ? (
+                        <a
+                          href={link.href}
+                          className="text-sm text-white/50 hover:text-white transition-colors duration-300"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-sm text-white/50 hover:text-white transition-colors duration-300"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -92,20 +106,20 @@ export default function Footer() {
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm text-white/40">
               <div>
-                <span className="text-white/60 block mb-1">Phone</span>
+                <span className="text-white/60 block mb-1">{t.footer.contactInfo.phone}</span>
                 +880 1XXX-XXXXXX
               </div>
               <div>
-                <span className="text-white/60 block mb-1">WhatsApp</span>
+                <span className="text-white/60 block mb-1">{t.footer.contactInfo.whatsapp}</span>
                 +880 1XXX-XXXXXX
               </div>
               <div>
-                <span className="text-white/60 block mb-1">Email</span>
+                <span className="text-white/60 block mb-1">{t.footer.contactInfo.email}</span>
                 info@milonholdings.com
               </div>
               <div>
-                <span className="text-white/60 block mb-1">Office</span>
-                Dhaka, Bangladesh
+                <span className="text-white/60 block mb-1">{t.footer.contactInfo.office}</span>
+                {t.footer.contactInfo.officeAddress}
               </div>
             </div>
           </div>
@@ -113,10 +127,10 @@ export default function Footer() {
           {/* Copyright */}
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/30">
-              © 2026 Milon Holdings Ltd. All Rights Reserved.
+              {t.footer.copyright}
             </p>
             <p className="text-xs text-white/20">
-              Property &bull; Land Shares &bull; Hotel Shares
+              {t.footer.tagline}
             </p>
           </div>
         </div>

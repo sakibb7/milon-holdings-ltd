@@ -4,36 +4,12 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
-const steps = [
-  {
-    number: "01",
-    title: "Discover",
-    description: "Explore available projects.",
-  },
-  {
-    number: "02",
-    title: "Consult",
-    description: "Speak with an investment advisor.",
-  },
-  {
-    number: "03",
-    title: "Verify",
-    description: "Review project and legal documentation.",
-  },
-  {
-    number: "04",
-    title: "Invest",
-    description: "Complete the booking and investment process.",
-  },
-  {
-    number: "05",
-    title: "Own",
-    description: "Receive ownership documentation and updates.",
-  },
-];
+
 
 export default function InvestmentJourney() {
+  const { t } = useLanguage();
   const [progress, setProgress] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -71,8 +47,8 @@ export default function InvestmentJourney() {
       <Container>
         <ScrollReveal>
           <SectionHeading
-            label="HOW IT WORKS"
-            title="From Opportunity to Ownership"
+            label={t.investmentJourney.label}
+            title={t.investmentJourney.title}
             align="center"
           />
         </ScrollReveal>
@@ -88,8 +64,8 @@ export default function InvestmentJourney() {
             />
             {/* Dots */}
             <div className="absolute top-0 left-0 right-0 flex justify-between -translate-y-1/2">
-              {steps.map((step, i) => {
-                const dotProgress = (i / (steps.length - 1)) * 100;
+              {t.investmentJourney.steps.map((step, i) => {
+                const dotProgress = (i / (t.investmentJourney.steps.length - 1)) * 100;
                 const isActive = progress >= dotProgress;
                 return (
                   <div
@@ -107,7 +83,7 @@ export default function InvestmentJourney() {
 
           {/* Step cards */}
           <div className="grid grid-cols-5 gap-6">
-            {steps.map((step, index) => (
+            {t.investmentJourney.steps.map((step, index) => (
               <ScrollReveal key={step.number} delay={index * 120}>
                 <div className="text-center">
                   <span className="text-3xl font-heading font-bold text-secondary/40">
@@ -128,7 +104,7 @@ export default function InvestmentJourney() {
         {/* Mobile: vertical timeline */}
         <div className="mt-12 md:hidden">
           <div className="relative pl-8 border-l-2 border-border space-y-10">
-            {steps.map((step, index) => (
+            {t.investmentJourney.steps.map((step, index) => (
               <ScrollReveal key={step.number} delay={index * 80}>
                 <div className="relative">
                   {/* Dot */}

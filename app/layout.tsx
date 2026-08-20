@@ -40,6 +40,7 @@ export const metadata: Metadata = {
 };
 
 import { LanguageProvider } from "@/context/LanguageContext";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <LanguageProvider>
           {children}
+          <WhatsAppButton />
         </LanguageProvider>
       </body>
     </html>

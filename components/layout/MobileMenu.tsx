@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import Button from "@/components/ui/Button";
 
 interface MobileMenuProps {
@@ -84,7 +85,7 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
           {/* Links */}
           <nav className="flex flex-col gap-1 flex-1">
             {links.map((link, index) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={onClose}
@@ -96,7 +97,7 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
                 }}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -109,13 +110,16 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
             }}
           >
             <Button
-              href="#contact"
+              href="tel:+8801XXXXXXXXX"
               variant="primary"
               size="large"
-              className="w-full justify-center"
+              className="w-full justify-center flex items-center gap-2"
               onClick={onClose}
             >
-              Talk to an Advisor
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.273-3.973-6.869-6.869l1.293-.97c.362-.271.527-.733.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              Call Us
             </Button>
           </div>
         </div>

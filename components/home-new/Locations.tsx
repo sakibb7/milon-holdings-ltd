@@ -1,54 +1,52 @@
+"use client";
+
 import dhakaImg from "@/public/dhaka.jpg"
 import Image from "next/image";
-
-const locations = [
-  {
-    name: "Dhaka",
-    categories: ["Property", "Commercial"],
-    projects: 5,
-    image: dhakaImg,
-  },
-  {
-    name: "Purbachal",
-    categories: ["Property", "Land Share"],
-    projects: 3,
-    image: dhakaImg,
-  },
-  {
-    name: "Gazipur",
-    categories: ["Land Share"],
-    projects: 4,
-    image: dhakaImg,
-  },
-  {
-    name: "Cox's Bazar",
-    categories: ["Hotel Share"],
-    projects: 2,
-    image: dhakaImg,
-  }
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Locations() {
+  const { t } = useLanguage();
+
+  const locationsData = [
+    {
+      name: t.locations.items[0].name,
+      categories: t.locations.items[0].categories,
+      projects: 5,
+      image: dhakaImg,
+    },
+    {
+      name: t.locations.items[1].name,
+      categories: t.locations.items[1].categories,
+      projects: 3,
+      image: dhakaImg,
+    },
+    {
+      name: t.locations.items[2].name,
+      categories: t.locations.items[2].categories,
+      projects: 2,
+      image: dhakaImg,
+    }
+  ];
   return (
     <section className="py-24 bg-white relative">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20">
 
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-xl">
             <span className="text-xs font-semibold tracking-widest text-[#D4AF37] uppercase mb-3 block">
-              Locations
+              {t.locations.label}
             </span>
             <h2 className="text-3xl md:text-5xl font-heading text-[#1E293B]">
-              Strategically Positioned for Tomorrow
+              {t.locations.title}
             </h2>
           </div>
           <p className="text-[#64748B] text-base md:text-lg max-w-sm text-left md:text-right">
-            Discover our presence across Bangladesh's most promising development zones and tourist destinations.
+            {t.locations.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {locations.map((location, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {locationsData.map((location, index) => (
             <div
               key={index}
               className="group relative h-[400px] overflow-hidden rounded-2xl bg-gray-100 cursor-pointer shadow-sm hover:shadow-xl transition-shadow duration-500"
@@ -75,7 +73,7 @@ export default function Locations() {
                   </div>
 
                   <p className="text-gray-300 text-sm mb-4">
-                    {location.projects} Active Project{location.projects > 1 ? "s" : ""}
+                    {location.projects} {location.projects > 1 ? t.locations.projectsSuffixPlural : t.locations.projectsSuffixSingle}
                   </p>
 
                   <div className="flex flex-wrap gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">

@@ -1,41 +1,34 @@
+"use client";
+
 import Container from "@/components/ui/Container";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-
-const testimonials = [
-  {
-    quote:
-      "A professional experience from consultation to investment. The team at Milon Holdings guided us through every step with transparency and expertise.",
-    name: "Investor",
-    project: "Milon Grand Residence",
-    placeholder: true,
-  },
-  {
-    quote:
-      "The land-share model made it accessible for me to invest in real estate for the first time. Clear documentation and regular updates gave me confidence.",
-    name: "Investor",
-    project: "Milon Green Valley",
-    placeholder: true,
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Testimonials() {
+  const { t } = useLanguage();
+
+  const testimonialsData = t.testimonials.items.map(item => ({
+    ...item,
+    placeholder: true
+  }));
+
   return (
     <section className="section-padding bg-background">
       <Container>
         <ScrollReveal>
           <div className="text-center mb-16">
             <span className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-secondary">
-              TESTIMONIALS
+              {t.testimonials.label}
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground mt-4">
-              What Our Investors Say
+              {t.testimonials.title}
             </h2>
             <div className="gold-accent-line mx-auto mt-4" />
           </div>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {testimonials.map((testimonial, index) => (
+          {testimonialsData.map((testimonial, index) => (
             <ScrollReveal key={index} delay={index * 150}>
               <div className="relative p-8 lg:p-10 bg-surface border border-border/50">
                 {/* Large quotation mark */}
@@ -58,7 +51,7 @@ export default function Testimonials() {
                   </p>
                   {testimonial.placeholder && (
                     <p className="text-[10px] text-secondary/60 uppercase tracking-wider mt-2 font-body">
-                      Placeholder — Replace with verified testimonial
+                      {t.testimonials.placeholder}
                     </p>
                   )}
                 </div>

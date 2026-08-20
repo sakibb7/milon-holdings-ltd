@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function HotelShareShowcase() {
+  const { t } = useLanguage();
   return (
     <section
       className="relative py-20 lg:py-32 overflow-hidden"
@@ -29,34 +33,31 @@ export default function HotelShareShowcase() {
           <div>
             <ScrollReveal>
               <span className="text-xs font-body font-semibold tracking-[0.25em] uppercase text-secondary">
-                HOTEL SHARE INVESTMENT
+                {t.hotelShareShowcase.label}
               </span>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-semibold text-white mt-4 mb-6 leading-tight">
-                A New Way to
+                {t.hotelShareShowcase.titleLine1}
                 <br />
-                <span className="text-secondary">Own Hospitality.</span>
+                <span className="text-secondary">{t.hotelShareShowcase.titleLine2}</span>
               </h2>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
               <p className="text-white/60 text-base sm:text-lg leading-relaxed max-w-lg mb-8">
-                Experience an investment model that connects ownership with the
-                growing hospitality sector. Own a share in premium hotel and
-                resort projects across Bangladesh&apos;s most sought-after
-                destinations.
+                {t.hotelShareShowcase.description}
               </p>
             </ScrollReveal>
 
             <ScrollReveal delay={300}>
               <div className="grid grid-cols-2 gap-6 mb-10">
                 {[
-                  { label: "Destinations", value: "Premium Locations" },
-                  { label: "Returns", value: "Revenue Share" },
-                  { label: "Management", value: "Professional" },
-                  { label: "Documentation", value: "Full Ownership" },
+                  { label: t.hotelShareShowcase.features.destinations.label, value: t.hotelShareShowcase.features.destinations.value },
+                  { label: t.hotelShareShowcase.features.returns.label, value: t.hotelShareShowcase.features.returns.value },
+                  { label: t.hotelShareShowcase.features.management.label, value: t.hotelShareShowcase.features.management.value },
+                  { label: t.hotelShareShowcase.features.documentation.label, value: t.hotelShareShowcase.features.documentation.value },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -75,7 +76,7 @@ export default function HotelShareShowcase() {
 
             <ScrollReveal delay={400}>
               <Button href="#contact" variant="secondary" size="large" showArrow>
-                Explore Hotel Shares
+                {t.hotelShareShowcase.cta}
               </Button>
             </ScrollReveal>
           </div>

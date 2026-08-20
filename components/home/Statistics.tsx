@@ -1,15 +1,20 @@
+"use client";
+
 import Container from "@/components/ui/Container";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-
-const stats = [
-  { value: 10, suffix: "+", label: "Years" },
-  { value: 15, suffix: "+", label: "Projects" },
-  { value: 1000, suffix: "+", label: "Investors" },
-  { value: 5, suffix: "+", label: "Locations" },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Statistics() {
+  const { t } = useLanguage();
+
+  const statsData = [
+    { value: 10, suffix: "+", label: t.statistics.years },
+    { value: 15, suffix: "+", label: t.statistics.projects },
+    { value: 1000, suffix: "+", label: t.statistics.investors },
+    { value: 5, suffix: "+", label: t.statistics.locations },
+  ];
+
   return (
     <section
       className="py-16 lg:py-24"
@@ -18,7 +23,7 @@ export default function Statistics() {
       <Container>
         <ScrollReveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            {stats.map((stat, index) => (
+            {statsData.map((stat, index) => (
               <div key={stat.label} className="text-center">
                 <div className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-2">
                   <AnimatedCounter

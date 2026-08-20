@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function FinalCTA() {
+  const { t } = useLanguage();
   return (
     <section className="relative py-20 lg:py-32 overflow-hidden">
       {/* Background */}
@@ -23,16 +27,15 @@ export default function FinalCTA() {
         <ScrollReveal>
           <div className="max-w-2xl mx-auto text-center">
             <span className="text-xs font-body font-semibold tracking-[0.25em] uppercase text-secondary mb-6 block">
-              START YOUR JOURNEY
+              {t.finalCta.label}
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-6">
-              Your Next Opportunity
+              {t.finalCta.titleLine1}
               <br />
-              Starts Here.
+              {t.finalCta.titleLine2}
             </h2>
             <p className="text-base sm:text-lg text-white/60 leading-relaxed mb-10 max-w-lg mx-auto">
-              Explore our latest investment opportunities or speak with our team
-              to find the right option for you.
+              {t.finalCta.description}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -41,7 +44,7 @@ export default function FinalCTA() {
                 size="large"
                 showArrow
               >
-                Explore Projects
+                {t.finalCta.cta}
               </Button>
               <Button
                 href="#contact"
@@ -49,7 +52,7 @@ export default function FinalCTA() {
                 size="large"
                 className="!border-white/40 !text-white hover:!bg-white/10"
               >
-                Talk to an Advisor
+                {t.finalCta.ctaSecondary}
               </Button>
             </div>
           </div>

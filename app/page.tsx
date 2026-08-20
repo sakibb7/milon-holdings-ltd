@@ -9,11 +9,11 @@ import InvestmentJourney from "@/components/home/InvestmentJourney";
 import HotelShareShowcase from "@/components/home/HotelShareShowcase";
 import LandShareShowcase from "@/components/home/LandShareShowcase";
 import ProjectProgress from "@/components/home/ProjectProgress";
-import Locations from "@/components/home/Locations";
 import Testimonials from "@/components/home/Testimonials";
 import Statistics from "@/components/home/Statistics";
 import FAQ from "@/components/home/FAQ";
 import FinalCTA from "@/components/home/FinalCTA";
+import Locations from "@/components/home-new/Locations";
 
 export default function Home() {
   return (

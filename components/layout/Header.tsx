@@ -1,31 +1,33 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Button from "@/components/ui/Button";
+import { useState } from "react";
+import Link from "next/link";
 import MobileMenu from "./MobileMenu";
 
 import { useLanguage } from "@/context/LanguageContext";
+import Image from "next/image";
+import fav from "@/public/fav.png"
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t, language, toggleLanguage } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, href: "#home" },
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.projects, href: "#projects" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.about, href: "/about-us" },
+    { label: t.nav.projects, href: "/projects" },
+    { label: t.nav.contact, href: "/contact" },
   ];
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     setScrolled(window.scrollY > 50);
+  //   };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  //   window.addEventListener("scroll", handleScroll, { passive: true });
+  //   return () => window.removeEventListener("scroll", handleScroll);
+  // }, []);
 
   return (
     <>
@@ -37,12 +39,12 @@ export default function Header() {
       >
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <nav
-            className="flex items-center justify-between h-20"
+            className="flex items-center justify-between py-5"
             aria-label="Main navigation"
           >
             {/* Logo */}
-            <a
-              href="#home"
+            {/* <Link
+              href="/"
               className={`font-heading text-xl sm:text-2xl font-bold tracking-wider transition-colors duration-300 ${scrolled ? "text-[#1E293B]" : "text-[#1E293B]"
                 }`}
             >
@@ -53,19 +55,37 @@ export default function Header() {
               >
                 HOLDINGS
               </span>
-            </a>
+            </Link> */}
+            <div className="flex items-center gap-3">
+              <Link href="/" className="flex items-center gap-2 justify-start">
+                <Image src={fav} alt="Logo" className="w-8" />
+                <span
+
+                  className={`font-heading text-xl pt-1 sm:text-2xl font-bold tracking-wider transition-colors duration-300 ${scrolled ? "text-[#1E293B]" : "text-[#1E293B]"
+                    }`}
+                >
+                  MILON{" "}
+                  <span
+                    className={`font-light transition-colors duration-300 ${scrolled ? "text-[#64748B]" : "text-[#64748B]"
+                      }`}
+                  >
+                    HOLDINGS
+                  </span>
+                </span>
+              </Link>
+            </div>
 
             {/* Desktop Navigation */}
-            <div className={`hidden lg:flex items-center gap-8  ${scrolled ? "" : "bg-[#1E293B] py-4 px-12 rounded-full"}`}>
+            <div className={`hidden lg:flex items-center gap-8  ${scrolled ? "" : "bg-[#1E293B] px-12 rounded-full"}`}>
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-body font-bold tracking-wide transition-colors duration-300 hover:text-[#D4AF37] ${scrolled ? "text-[#1E293B]" : "text-white drop-shadow-md"
+                  className={`text-sm font-body font-medium tracking-wide transition-colors duration-300 hover:text-[#D4AF37] ${scrolled ? "text-[#1E293B]" : "text-white drop-shadow-md"
                     }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -73,24 +93,26 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-4">
               <button
                 onClick={toggleLanguage}
-                className={`px-3 py-1.5 text-sm font-medium rounded-sm border transition-colors ${scrolled
+                className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${scrolled
                   ? "border-[#1E293B] text-[#1E293B] hover:bg-[#F8F9FA]"
                   : "border-white/50 text-white hover:bg-white/20 backdrop-blur-sm"
                   }`}
               >
-                {language === "en" ? "BN" : "EN"}
+                {t.nav.languageToggle}
               </button>
-              {/* <Button
-                href="#contact"
-                variant={scrolled ? "primary" : "outline"}
-                className={
+              <a
+                href="tel:+8801XXXXXXXXX"
+                className={`px-4 py-1.5 text-sm font-medium rounded-sm transition-colors flex items-center gap-2 ${
                   scrolled
-                    ? "!bg-[#1E293B] !text-white hover:!bg-[#334155]"
-                    : "!border-white/50 !text-white hover:!bg-white/20 backdrop-blur-sm"
-                }
+                    ? "bg-[#1E293B] text-white hover:bg-[#334155]"
+                    : "bg-white/10 text-white border border-white/50 hover:bg-white/20 backdrop-blur-sm"
+                }`}
               >
-                {t.nav.advisor}
-              </Button> */}
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.273-3.973-6.869-6.869l1.293-.97c.362-.271.527-.733.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+                {t.nav.callUs}
+              </a>
             </div>
 
             {/* Mobile hamburger */}

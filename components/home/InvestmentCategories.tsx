@@ -1,43 +1,45 @@
+"use client";
+
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-
-const categories = [
-  {
-    image: "/images/category-property.png",
-    category: "PROPERTY",
-    title: "Own Exceptional Spaces",
-    description:
-      "Residential and commercial property opportunities in carefully selected locations.",
-    href: "#projects",
-  },
-  {
-    image: "/images/hero-2.png",
-    category: "LAND SHARES",
-    title: "Invest in Tomorrow's Locations",
-    description:
-      "Strategically selected land opportunities structured for investors.",
-    href: "#land-shares",
-  },
-  {
-    image: "/images/hero-3.png",
-    category: "HOTEL SHARES",
-    title: "Own a Piece of Hospitality",
-    description:
-      "Investment opportunities connected to premium hospitality projects.",
-    href: "#hotel-shares",
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function InvestmentCategories() {
+  const { t } = useLanguage();
+
+  const categories = [
+    {
+      image: "/images/category-property.png",
+      category: t.investmentCategories.categories[0].category,
+      title: t.investmentCategories.categories[0].title,
+      description: t.investmentCategories.categories[0].description,
+      href: "#projects",
+    },
+    {
+      image: "/images/hero-2.png",
+      category: t.investmentCategories.categories[1].category,
+      title: t.investmentCategories.categories[1].title,
+      description: t.investmentCategories.categories[1].description,
+      href: "#land-shares",
+    },
+    {
+      image: "/images/hero-3.png",
+      category: t.investmentCategories.categories[2].category,
+      title: t.investmentCategories.categories[2].title,
+      description: t.investmentCategories.categories[2].description,
+      href: "#hotel-shares",
+    },
+  ];
+
   return (
     <section className="section-padding bg-background">
       <Container>
         <ScrollReveal>
           <SectionHeading
-            label="INVESTMENT OPPORTUNITIES"
-            title="Opportunities Designed Around You"
+            label={t.investmentCategories.label}
+            title={t.investmentCategories.title}
             align="center"
           />
         </ScrollReveal>
@@ -71,7 +73,7 @@ export default function InvestmentCategories() {
                   {categories[0].description}
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm text-secondary font-medium transition-all duration-300 group-hover:gap-3">
-                  Learn More
+                  {t.investmentCategories.learnMore}
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -118,7 +120,7 @@ export default function InvestmentCategories() {
                     {cat.description}
                   </p>
                   <span className="inline-flex items-center gap-2 text-sm text-secondary font-medium transition-all duration-300 group-hover:gap-3">
-                    Learn More
+                    {t.investmentCategories.learnMore}
                     <svg
                       className="w-4 h-4"
                       fill="none"

@@ -1,19 +1,25 @@
+"use client"
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
-import { projectsData as projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeaturedProjects() {
+  const { t, language } = useLanguage();
+  const projects = getProjects(language);
+
   return (
     <section className="section-padding bg-surface" id="projects">
       <Container>
         <ScrollReveal>
           <SectionHeading
-            label="PORTFOLIO"
-            title="Featured Opportunities"
-            subtitle="Explore selected projects from the Milon Holdings portfolio."
+            label={t.featuredProjects.label}
+            title={t.featuredProjects.title}
+            subtitle={t.featuredProjects.subtitle}
           />
         </ScrollReveal>
 
@@ -25,7 +31,7 @@ export default function FeaturedProjects() {
               delay={index * 100}
               className={index === 0 ? "md:col-span-2" : ""}
             >
-              <a
+              <Link
                 href={project.href}
                 className={`group block relative overflow-hidden bg-white border border-border/50 hover:border-secondary/30 transition-all duration-500 ${index === 0 ? "grid grid-cols-1 lg:grid-cols-2" : ""
                   }`}
@@ -89,7 +95,7 @@ export default function FeaturedProjects() {
                       {project.price}
                     </span>
                     <span className="inline-flex items-center gap-2 text-sm text-secondary font-body font-medium transition-all duration-300 group-hover:gap-3">
-                      View Project
+                      {t.featuredProjects.viewProject}
                       <svg
                         className="w-4 h-4"
                         fill="none"
@@ -106,7 +112,7 @@ export default function FeaturedProjects() {
                     </span>
                   </div>
                 </div>
-              </a>
+              </Link>
             </ScrollReveal>
           ))}
         </div>

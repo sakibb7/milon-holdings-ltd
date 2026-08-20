@@ -1,16 +1,20 @@
+"use client"
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-
-const stats = [
-  { value: 10, suffix: "+", label: "Years Experience" },
-  { value: 15, suffix: "+", label: "Projects" },
-  { value: 1000, suffix: "+", label: "Investors" },
-];
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutSection() {
+  const { t } = useLanguage();
+
+  const stats = [
+    { value: 10, suffix: "+", label: t.aboutSection.stats.experience },
+    { value: 15, suffix: "+", label: t.aboutSection.stats.projects },
+    { value: 1000, suffix: "+", label: t.aboutSection.stats.investors },
+  ];
+
   return (
     <section className="section-padding bg-background" id="about">
       <Container>
@@ -34,29 +38,24 @@ export default function AboutSection() {
           <div>
             <ScrollReveal>
               <span className="text-xs font-body font-semibold tracking-[0.2em] uppercase text-secondary">
-                ABOUT MILON HOLDINGS
+                {t.aboutSection.label}
               </span>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground mt-4 mb-6 leading-tight">
-                Building Assets.
+                {t.aboutSection.titleLine1}
                 <br />
-                Creating Opportunities.
+                {t.aboutSection.titleLine2}
               </h2>
             </ScrollReveal>
 
             <ScrollReveal delay={200}>
               <p className="text-foreground-muted leading-relaxed mb-4">
-                Milon Holdings Ltd. is focused on creating meaningful investment
-                opportunities across property, land, and hospitality. With a
-                commitment to strategic locations, quality development, and
-                transparent processes, we help investors build long-term value.
+                {t.aboutSection.p1}
               </p>
               <p className="text-foreground-muted leading-relaxed mb-8">
-                Our portfolio spans residential and commercial properties,
-                land-share investments, and hotel-share opportunities — each
-                carefully selected for sustainable growth potential.
+                {t.aboutSection.p2}
               </p>
             </ScrollReveal>
 
@@ -81,7 +80,7 @@ export default function AboutSection() {
 
             <ScrollReveal delay={400}>
               <Button href="#about" variant="primary" showArrow>
-                Discover Our Story
+                {t.aboutSection.cta}
               </Button>
             </ScrollReveal>
           </div>
