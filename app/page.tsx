@@ -23,13 +23,13 @@ export default function Home() {
         <HeroSlider />
         <InvestmentCategories />
         <FeaturedProjects />
-        <AboutSection />
+        {/* <AboutSection /> */}
         <WhyChooseUs />
-        <InvestmentJourney />
+        {/* <InvestmentJourney /> */}
         <HotelShareShowcase />
         <LandShareShowcase />
-        <ProjectProgress />
-        <Locations />
+        {/* <ProjectProgress /> */}
+        {/* <Locations /> */}
         <Testimonials />
         <Statistics />
         <FAQ />

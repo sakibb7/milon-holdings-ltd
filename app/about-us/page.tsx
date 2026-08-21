@@ -6,6 +6,7 @@ import Container from "@/components/ui/Container";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import Button from "@/components/ui/Button";
+import TeamSection from "@/components/about/TeamSection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -444,6 +445,9 @@ export default function AboutPage() {
             </div>
           </Container>
         </section>
+
+        {/* Team Section */}
+        <TeamSection />
 
         {/* CTA */}
         <section className="relative py-20 sm:py-28 overflow-hidden">

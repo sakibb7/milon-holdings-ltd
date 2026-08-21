@@ -10,7 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeaturedProjects() {
   const { t, language } = useLanguage();
-  const projects = getProjects(language);
+  const projects = getProjects(language).slice(0, 3);
 
   return (
     <section className="section-padding bg-surface" id="projects">
@@ -115,6 +115,25 @@ export default function FeaturedProjects() {
               </Link>
             </ScrollReveal>
           ))}
+        </div>
+
+        {/* View All Projects Link */}
+        <div className="mt-16 flex justify-center">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-body font-medium transition-all hover:bg-primary/90 hover:-translate-y-1"
+          >
+            {t.featuredProjects.viewAllProjects}
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Link>
         </div>
       </Container>
     </section>

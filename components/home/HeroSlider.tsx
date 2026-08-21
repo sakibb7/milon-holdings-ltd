@@ -11,33 +11,40 @@ export default function HeroSlider() {
 
   const slides = [
     {
-      image: "/images/hero-1.png",
+      image: "/images/hero-building.png",
       label: t.hero.slide1.label,
       headline: t.hero.slide1.headline,
       description: t.hero.slide1.description,
-      cta: { text: t.hero.slide1.cta, href: "#projects" },
-      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: "#contact" },
+      cta: { text: t.hero.slide1.cta, href: "/projects" },
+      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: "/contact" },
     },
     {
-      image: "/images/hero-2.png",
+      image: "/images/pushpodhara.jpg",
       label: t.hero.slide2.label,
       headline: t.hero.slide2.headline,
       description: t.hero.slide2.description,
-      cta: { text: t.hero.slide2.cta, href: "#land-shares" },
+      cta: { text: t.hero.slide2.cta, href: "/project/pushpodhara" },
     },
     {
-      image: "/images/hero-3.png",
+      image: "/images/western-valley.jpg",
       label: t.hero.slide3.label,
       headline: t.hero.slide3.headline,
       description: t.hero.slide3.description,
-      cta: { text: t.hero.slide3.cta, href: "#hotel-shares" },
+      cta: { text: t.hero.slide3.cta, href: "/project/dhaka-western-valley" },
     },
     {
-      image: "/images/hero-4.png",
+      image: "/images/bay-icon-kolatoli.jpeg",
       label: t.hero.slide4.label,
       headline: t.hero.slide4.headline,
       description: t.hero.slide4.description,
-      cta: { text: t.hero.slide4.cta, href: "#about" },
+      cta: { text: t.hero.slide4.cta, href: "/project/bay-icon-kolatoli" },
+    },
+    {
+      image: "/images/bay-icon-sugandha.png",
+      label: t.hero.slide5.label,
+      headline: t.hero.slide5.headline,
+      description: t.hero.slide5.description,
+      cta: { text: t.hero.slide5.cta, href: "/project/bay-icon-sugandha" },
     },
   ];
   const [current, setCurrent] = useState(0);

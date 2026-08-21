@@ -6,7 +6,7 @@ export default function WhatsAppButton() {
   const [hovered, setHovered] = useState(false);
 
   // Replace with your actual WhatsApp number (with country code, no + or spaces)
-  const phoneNumber = "8801234567890";
+  const phoneNumber = "8801339338386";
   const message = encodeURIComponent("Hello! I'm interested in Milon Holdings Ltd.");
 
   return (

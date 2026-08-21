@@ -1,7 +1,7 @@
 export const en = {
   nav: {
     home: "Home",
-    about: "About",
+    about: "About Us",
     projects: "Projects",
     landShares: "Land Shares",
     hotelShares: "Hotel Shares",
@@ -9,32 +9,39 @@ export const en = {
     advisor: "Talk to an Advisor",
     callUs: "Call Us",
     languageToggle: "বাংলা",
+    team: "Team",
   },
   hero: {
     slide1: {
       label: "MILON HOLDINGS LTD.",
-      headline: "Invest in Spaces That Shape the Future.",
-      description: "Premium property opportunities designed around strategic locations, quality development, and long-term value.",
-      cta: "Explore Properties",
-      ctaSecondary: "Talk to an Advisor"
+      headline: "Your Dream Home, In Trusted Hands.",
+      description: "With a commitment to quality construction, transparent transactions, and timely handover, we make the most important investment of your life a success.",
+      cta: "View Ongoing Projects",
+      ctaSecondary: "Contact Us"
     },
     slide2: {
-      label: "LAND SHARE INVESTMENT",
-      headline: "Own Land. Build Your Future.",
-      description: "Discover strategically located land-share opportunities designed for investors looking for long-term value.",
-      cta: "Explore Land Shares"
+      label: "Residential Project",
+      headline: "Pushpodhara Eco City",
+      description: "Your dream home. A planned eco city project with modern amenities, featuring apartments ranging from studios to duplexes and triplexes.",
+      cta: "View Details"
     },
     slide3: {
-      label: "HOTEL SHARE INVESTMENT",
-      headline: "Own a Share of Hospitality.",
-      description: "Become part of premium hospitality projects built around Bangladesh's growing tourism and investment opportunities.",
-      cta: "Explore Hotel Shares"
+      label: "Land Development",
+      headline: "Dhaka Western Valley",
+      description: "A modern, well-planned and eco-friendly housing project located adjacent to Mirpur Beribadh. With metro rail and flyover connections, commuting is a breeze.",
+      cta: "View Details"
     },
     slide4: {
-      label: "MILON HOLDINGS LTD.",
-      headline: "Where Smart Investment Meets Exceptional Development.",
-      description: "Property, land, and hospitality opportunities under one trusted name.",
-      cta: "Discover Milon Holdings"
+      label: "Hotel & Resort Investment",
+      headline: "The Bay Icon (Kolatoli)",
+      description: "5-star international hotel and resort in Cox's Bazar. Safe, halal, and profitable investment opportunity.",
+      cta: "View Details"
+    },
+    slide5: {
+      label: "Hotel & Resort Investment",
+      headline: "The Bay Icon (Sugandha)",
+      description: "5-star international standard hotel and resort at Sugandha Point, Cox's Bazar. Safe and profitable investment opportunity.",
+      cta: "View Details"
     }
   },
   investmentCategories: {
@@ -60,14 +67,15 @@ export const en = {
     ]
   },
   featuredProjects: {
-    label: "PORTFOLIO",
-    title: "Featured Opportunities",
-    subtitle: "Explore selected projects from the Milon Holdings portfolio.",
-    viewProject: "View Project"
+    label: "OUR PROJECTS",
+    title: "Featured Projects",
+    subtitle: "Explore selected projects from Milon Holdings.",
+    viewProject: "View Project",
+    viewAllProjects: "View All Projects"
   },
   aboutSection: {
-    label: "ABOUT MILON HOLDINGS",
-    titleLine1: "Building Assets.",
+    label: "ABOUT US",
+    titleLine1: "Milon Holdings Ltd. is focused on creating meaningful investment opportunities across property, land, and hospitality. With a commitment to strategic locations, quality development, and transparent processes, we help investors build long-term value.",
     titleLine2: "Creating Opportunities.",
     p1: "Milon Holdings Ltd. is focused on creating meaningful investment opportunities across property, land, and hospitality. With a commitment to strategic locations, quality development, and transparent processes, we help investors build long-term value.",
     p2: "Our portfolio spans residential and commercial properties, land-share investments, and hotel-share opportunities — each carefully selected for sustainable growth potential.",
@@ -252,6 +260,7 @@ export const en = {
     links: {
       aboutUs: "About Us",
       leadership: "Leadership",
+      team: "Our Team",
       projects: "Projects",
       careers: "Careers",
       contact: "Contact",

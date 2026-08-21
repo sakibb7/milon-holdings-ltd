@@ -26,8 +26,8 @@ const contactInfo = [
       </svg>
     ),
     label: "Phone",
-    value: "+880 1XXX-XXXXXX",
-    href: "tel:+8801XXXXXXXXX",
+    value: "+880 1339-338386",
+    href: "tel:+8801339338386",
   },
   {
     icon: (
@@ -46,8 +46,8 @@ const contactInfo = [
       </svg>
     ),
     label: "WhatsApp",
-    value: "+880 1XXX-XXXXXX",
-    href: "https://wa.me/8801XXXXXXXXX",
+    value: "+880 1339-338386",
+    href: "https://wa.me/8801339338386",
   },
   {
     icon: (
@@ -244,7 +244,7 @@ export default function ContactPage() {
                               setFormData({ ...formData, phone: e.target.value })
                             }
                             className="w-full px-4 py-3 text-sm font-body bg-surface border border-border text-foreground focus:border-primary focus:outline-none transition-colors duration-300 placeholder:text-foreground-muted/50"
-                            placeholder="+880 1XXX-XXXXXX"
+                            placeholder="+880 1339-338386"
                           />
                         </div>
                         <div>
@@ -385,7 +385,7 @@ export default function ContactPage() {
                       </h4>
                       <div className="flex gap-3">
                         <a
-                          href="#"
+                          href="https://www.facebook.com/milonholdingsltd"
                           className="w-10 h-10 flex items-center justify-center border border-border text-foreground-muted hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                           aria-label="Facebook"
                         >
