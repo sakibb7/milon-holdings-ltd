@@ -39,7 +39,7 @@ export default function Header() {
       >
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <nav
-            className="flex items-center justify-between py-5"
+            className="flex items-center justify-between py-3 sm:py-5"
             aria-label="Main navigation"
           >
             {/* Logo */}
@@ -103,8 +103,8 @@ export default function Header() {
               <a
                 href="tel:+8801339338386"
                 className={`px-4 py-1.5 text-sm font-medium rounded-sm transition-colors flex items-center gap-2 ${scrolled
-                    ? "bg-[#1E293B] text-white hover:bg-[#334155]"
-                    : "bg-white/10 text-white border border-white/50 hover:bg-white/20 backdrop-blur-sm"
+                  ? "bg-[#1E293B] text-white hover:bg-[#334155]"
+                  : "bg-white/10 text-white border border-white/50 hover:bg-white/20 backdrop-blur-sm"
                   }`}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">

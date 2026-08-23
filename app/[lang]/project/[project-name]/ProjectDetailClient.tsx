@@ -20,7 +20,7 @@ interface ProjectDetailClientProps {
 export default function ProjectDetailClient({ projectName }: ProjectDetailClientProps) {
   const { language, localePath } = useLanguage();
   const projectsData = getProjects(language as "en" | "bn");
-  
+
   const project = projectsData.find((p) => p.id === projectName);
 
   if (!project) {
@@ -239,7 +239,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
                 {/* Photo Gallery */}
                 {project.gallery && project.gallery.length > 0 && (
                   <ScrollReveal delay={250}>
-                    <div className="mb-12">
+                    <div className="mb-12 mt-12">
                       <h3 className="font-heading text-2xl font-semibold text-foreground mb-6">
                         {language === "bn" ? "গ্যালারি" : "Photo Gallery"}
                       </h3>

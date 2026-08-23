@@ -26,6 +26,9 @@ import ecoCityImg24 from "@/public/images/Eco-City-24.png"
 import ecoCityImg25 from "@/public/images/Eco-City-25.png"
 import ecoCityImg26 from "@/public/images/Eco-City-26.png"
 import ecoCityImg27 from "@/public/images/Eco-City-27.png"
+import ecocityImg28 from "@/public/images/Eco-City-28.jpeg"
+import ecocityImg29 from "@/public/images/Eco-City-29.jpeg"
+import ecocityImg30 from "@/public/images/Eco-City-30.jpeg"
 import ecoLayout1 from "@/public/images/Layout1.webp"
 import ecoduplex from "@/public/images/pushpo-dhara-duplex-house1.webp"
 import ecotplex from "@/public/images/Pushpo-dhara-tplex-jone1.webp"
@@ -262,7 +265,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
         { label: "Apartment Size", value: "550 - 1750 sq ft" },
         { label: "Special Features", value: "Duplex and Triplex facilities" },
       ],
-      gallery: [ecoCityImg1, ecoCityImg2, ecoCityImg3, ecoCityImg4, ecoCityImg5, ecoCityImg6, ecoCityImg7, ecoCityImg8, ecoCityImg9, ecoCityImg10, ecoCityImg11, ecoCityImg12, ecoCityImg13, ecoCityImg14, ecoCityImg15, ecoCityImg16, ecoCityImg17, ecoCityImg18, ecoCityImg19, ecoCityImg20, ecoCityImg21, ecoCityImg22, ecoCityImg23, ecoCityImg24, ecoCityImg25, ecoCityImg26, ecoCityImg27, ecoLayout1, ecoduplex, ecotplex, ecozone],
+      gallery: [ecocityImg28, ecocityImg29, ecocityImg30, ecoCityImg1, ecoCityImg2, ecoCityImg3, ecoCityImg4, ecoCityImg5, ecoCityImg6, ecoCityImg7, ecoCityImg8, ecoCityImg9, ecoCityImg10, ecoCityImg11, ecoCityImg12, ecoCityImg13, ecoCityImg14, ecoCityImg15, ecoCityImg16, ecoCityImg17, ecoCityImg18, ecoCityImg19, ecoCityImg20, ecoCityImg21, ecoCityImg22, ecoCityImg23, ecoCityImg24, ecoCityImg25, ecoCityImg26, ecoCityImg27, ecoLayout1, ecoduplex, ecotplex, ecozone],
       brochure: [
         {
           previewImage: ecoCityS1BrochurePreview1,
