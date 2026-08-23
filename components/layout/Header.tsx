@@ -9,15 +9,15 @@ import Image from "next/image";
 import fav from "@/public/fav.png"
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(true);
+  const [scrolled] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { t, language, toggleLanguage } = useLanguage();
+  const { t, localePath, getAlternateLocalePath } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, href: "/" },
-    { label: t.nav.about, href: "/about-us" },
-    { label: t.nav.projects, href: "/projects" },
-    { label: t.nav.contact, href: "/contact" },
+    { label: t.nav.home, href: localePath("/") },
+    { label: t.nav.about, href: localePath("/about-us") },
+    { label: t.nav.projects, href: localePath("/projects") },
+    { label: t.nav.contact, href: localePath("/contact") },
   ];
 
   // useEffect(() => {
@@ -57,7 +57,7 @@ export default function Header() {
               </span>
             </Link> */}
             <div className="flex items-center gap-3">
-              <Link href="/" className="flex items-center gap-2 justify-start">
+              <Link href={localePath("/")} className="flex items-center gap-2 justify-start">
                 <Image src={fav} alt="Logo" className="w-8" />
                 <span
 
@@ -91,15 +91,15 @@ export default function Header() {
 
             {/* Desktop CTA & Language Toggle */}
             <div className="hidden lg:flex items-center gap-4">
-              <button
-                onClick={toggleLanguage}
+              <Link
+                href={getAlternateLocalePath()}
                 className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${scrolled
                   ? "border-[#1E293B] text-[#1E293B] hover:bg-[#F8F9FA]"
                   : "border-white/50 text-white hover:bg-white/20 backdrop-blur-sm"
                   }`}
               >
                 {t.nav.languageToggle}
-              </button>
+              </Link>
               <a
                 href="tel:+8801339338386"
                 className={`px-4 py-1.5 text-sm font-medium rounded-sm transition-colors flex items-center gap-2 ${scrolled

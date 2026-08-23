@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function HeroSlider() {
-  const { t } = useLanguage();
+  const { t, localePath } = useLanguage();
 
   const slides = [
     {
@@ -15,36 +15,36 @@ export default function HeroSlider() {
       label: t.hero.slide1.label,
       headline: t.hero.slide1.headline,
       description: t.hero.slide1.description,
-      cta: { text: t.hero.slide1.cta, href: "/projects" },
-      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: "/contact" },
+      cta: { text: t.hero.slide1.cta, href: localePath("/projects") },
+      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: localePath("/contact") },
     },
     {
       image: "/images/pushpodhara.jpg",
       label: t.hero.slide2.label,
       headline: t.hero.slide2.headline,
       description: t.hero.slide2.description,
-      cta: { text: t.hero.slide2.cta, href: "/project/pushpodhara" },
+      cta: { text: t.hero.slide2.cta, href: localePath("/project/pushpodhara") },
     },
     {
       image: "/images/western-valley.jpg",
       label: t.hero.slide3.label,
       headline: t.hero.slide3.headline,
       description: t.hero.slide3.description,
-      cta: { text: t.hero.slide3.cta, href: "/project/dhaka-western-valley" },
+      cta: { text: t.hero.slide3.cta, href: localePath("/project/dhaka-western-valley") },
     },
     {
       image: "/images/bay-icon-kolatoli.jpeg",
       label: t.hero.slide4.label,
       headline: t.hero.slide4.headline,
       description: t.hero.slide4.description,
-      cta: { text: t.hero.slide4.cta, href: "/project/bay-icon-kolatoli" },
+      cta: { text: t.hero.slide4.cta, href: localePath("/project/bay-icon-kolatoli") },
     },
     {
       image: "/images/bay-icon-sugandha.png",
       label: t.hero.slide5.label,
       headline: t.hero.slide5.headline,
       description: t.hero.slide5.description,
-      cta: { text: t.hero.slide5.cta, href: "/project/bay-icon-sugandha" },
+      cta: { text: t.hero.slide5.cta, href: localePath("/project/bay-icon-sugandha") },
     },
   ];
   const [current, setCurrent] = useState(0);

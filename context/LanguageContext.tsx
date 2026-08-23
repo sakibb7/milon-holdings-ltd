@@ -1,47 +1,56 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { en, Dictionary } from "../dictionaries/en";
-import { bn } from "../dictionaries/bn";
-
-type Language = "en" | "bn";
+import React, { createContext, useContext, ReactNode } from "react";
+import type { Dictionary } from "../dictionaries/en";
+import type { Locale } from "@/i18n";
+import { usePathname } from "next/navigation";
+import { i18n } from "@/i18n";
 
 interface LanguageContextType {
-  language: Language;
-  toggleLanguage: () => void;
+  language: Locale;
   t: Dictionary;
+  /** Returns the path for the alternate locale (for language switch links) */
+  getAlternateLocalePath: () => string;
+  /** Prepends locale prefix to a path (adds /bn for Bengali, nothing for English) */
+  localePath: (path: string) => string;
 }
-
-const dictionaries = {
-  en,
-  bn
-};
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>("en");
+interface DictionaryProviderProps {
+  children: ReactNode;
+  dictionary: Dictionary;
+  lang: Locale;
+}
 
-  useEffect(() => {
-    // Check local storage or browser preference
-    const savedLanguage = localStorage.getItem("language") as Language;
-    if (savedLanguage && (savedLanguage === "en" || savedLanguage === "bn")) {
-      setLanguage(savedLanguage);
+export const DictionaryProvider = ({
+  children,
+  dictionary,
+  lang,
+}: DictionaryProviderProps) => {
+  const pathname = usePathname();
+
+  const localePath = (path: string): string => {
+    if (lang === i18n.defaultLocale) {
+      return path;
     }
-  }, []);
-
-  const toggleLanguage = () => {
-    setLanguage((prev) => {
-      const next = prev === "en" ? "bn" : "en";
-      localStorage.setItem("language", next);
-      return next;
-    });
+    return `/${lang}${path}`;
   };
 
-  const value = {
-    language,
-    toggleLanguage,
-    t: dictionaries[language]
+  const getAlternateLocalePath = (): string => {
+    if (lang === i18n.defaultLocale) {
+      // Currently English → switch to Bengali
+      return `/bn${pathname}`;
+    }
+    // Currently Bengali → switch to English (remove /bn prefix)
+    return pathname.replace(/^\/bn/, "") || "/";
+  };
+
+  const value: LanguageContextType = {
+    language: lang,
+    t: dictionary,
+    getAlternateLocalePath,
+    localePath,
   };
 
   return (
@@ -51,10 +60,16 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
+// Keep the same hook name for backwards compatibility
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (context === undefined) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
+    throw new Error("useLanguage must be used within a DictionaryProvider");
   }
   return context;
 };
+
+// Re-export for convenience
+export { LanguageContext };
+// Keep LanguageProvider as an alias for backwards compatibility
+export const LanguageProvider = DictionaryProvider;

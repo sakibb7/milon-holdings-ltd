@@ -5,26 +5,26 @@ import Container from "@/components/ui/Container";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, localePath } = useLanguage();
 
   const footerLinks = {
     [t.footer.titles.company]: [
-      { label: t.footer.links.aboutUs, href: "/about-us" },
-      { label: t.footer.links.team, href: "/team" },
-      { label: t.footer.links.projects, href: "/projects" },
-      { label: t.footer.links.careers, href: "/contact" },
-      { label: t.footer.links.contact, href: "/contact" },
+      { label: t.footer.links.aboutUs, href: localePath("/about-us") },
+      { label: t.footer.links.team, href: localePath("/team") },
+      { label: t.footer.links.projects, href: localePath("/projects") },
+      { label: t.footer.links.careers, href: localePath("/contact") },
+      { label: t.footer.links.contact, href: localePath("/contact") },
     ],
     [t.footer.titles.opportunities]: [
-      { label: t.footer.links.properties, href: "/projects" },
-      { label: t.footer.links.landShares, href: "/projects" },
-      { label: t.footer.links.hotelShares, href: "/projects" },
+      { label: t.footer.links.properties, href: localePath("/projects") },
+      { label: t.footer.links.landShares, href: localePath("/projects") },
+      { label: t.footer.links.hotelShares, href: localePath("/projects") },
     ],
     [t.footer.titles.resources]: [
-      { label: t.footer.links.projectUpdates, href: "/projects" },
-      { label: t.footer.links.faq, href: "/#faq" },
-      { label: t.footer.links.news, href: "/about-us" },
-      { label: t.footer.links.investmentGuide, href: "/contact" },
+      { label: t.footer.links.projectUpdates, href: localePath("/projects") },
+      { label: t.footer.links.faq, href: localePath("/#faq") },
+      { label: t.footer.links.news, href: localePath("/about-us") },
+      { label: t.footer.links.investmentGuide, href: localePath("/contact") },
     ],
     [t.footer.titles.legal]: [
       { label: t.footer.links.privacyPolicy, href: "#" },

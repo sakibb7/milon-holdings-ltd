@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
+  const { t, getAlternateLocalePath } = useLanguage();
+
   // Lock body scroll when menu is open
   useEffect(() => {
     if (isOpen) {
@@ -99,6 +102,20 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
                 {link.label}
               </Link>
             ))}
+
+            {/* Language Switch */}
+            <Link
+              href={getAlternateLocalePath()}
+              onClick={onClose}
+              className="text-lg font-heading font-medium text-secondary py-3 mt-4 border border-border rounded-sm text-center transition-colors duration-300 hover:bg-secondary hover:text-white"
+              style={{
+                opacity: isOpen ? 1 : 0,
+                transform: isOpen ? "translateX(0)" : "translateX(20px)",
+                transition: `opacity 0.4s ease ${links.length * 0.05 + 0.2}s, transform 0.4s ease ${links.length * 0.05 + 0.2}s, color 0.3s ease, background-color 0.3s ease`,
+              }}
+            >
+              {t.nav.languageToggle}
+            </Link>
           </nav>
 
           {/* CTA */}

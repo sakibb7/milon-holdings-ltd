@@ -9,7 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 
 export default function ProjectProgress() {
-  const { t } = useLanguage();
+  const { t, localePath } = useLanguage();
   const [barWidth, setBarWidth] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -133,7 +133,7 @@ export default function ProjectProgress() {
               </div>
 
               <Link
-                href="/projects"
+                href={localePath("/projects")}
                 className="inline-flex items-center gap-2 text-sm text-secondary font-body font-medium transition-all duration-300 hover:gap-3"
               >
                 {t.projectProgress.cta}

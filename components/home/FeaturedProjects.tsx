@@ -9,7 +9,7 @@ import { getProjects } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeaturedProjects() {
-  const { t, language } = useLanguage();
+  const { t, language, localePath } = useLanguage();
   const projects = getProjects(language).slice(0, 3);
 
   return (
@@ -32,7 +32,7 @@ export default function FeaturedProjects() {
               className={index === 0 ? "md:col-span-2" : ""}
             >
               <Link
-                href={project.href}
+                href={localePath(project.href)}
                 className={`group block relative overflow-hidden bg-white border border-border/50 hover:border-secondary/30 transition-all duration-500 ${index === 0 ? "grid grid-cols-1 lg:grid-cols-2" : ""
                   }`}
               >
@@ -120,7 +120,7 @@ export default function FeaturedProjects() {
         {/* View All Projects Link */}
         <div className="mt-16 flex justify-center">
           <Link
-            href="/projects"
+            href={localePath("/projects")}
             className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-body font-medium transition-all hover:bg-primary/90 hover:-translate-y-1"
           >
             {t.featuredProjects.viewAllProjects}
