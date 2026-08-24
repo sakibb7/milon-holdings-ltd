@@ -10,14 +10,22 @@ export default function HeroSlider() {
   const { t, localePath } = useLanguage();
 
   const slides = [
+
     {
-      image: "/images/hero-building.png",
-      label: t.hero.slide1.label,
-      headline: t.hero.slide1.headline,
-      description: t.hero.slide1.description,
-      cta: { text: t.hero.slide1.cta, href: localePath("/projects") },
-      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: localePath("/contact") },
+      image: "/images/bay-icon-kolatoli.jpeg",
+      label: t.hero.slide4.label,
+      headline: t.hero.slide4.headline,
+      description: t.hero.slide4.description,
+      cta: { text: t.hero.slide4.cta, href: localePath("/project/bay-icon-kolatoli") },
     },
+    {
+      image: "/images/bay-icon-sugandha.png",
+      label: t.hero.slide5.label,
+      headline: t.hero.slide5.headline,
+      description: t.hero.slide5.description,
+      cta: { text: t.hero.slide5.cta, href: localePath("/project/bay-icon-sugandha") },
+    },
+
     {
       image: "/images/pushpodhara.jpg",
       label: t.hero.slide2.label,
@@ -33,18 +41,12 @@ export default function HeroSlider() {
       cta: { text: t.hero.slide3.cta, href: localePath("/project/dhaka-western-valley") },
     },
     {
-      image: "/images/bay-icon-kolatoli.jpeg",
-      label: t.hero.slide4.label,
-      headline: t.hero.slide4.headline,
-      description: t.hero.slide4.description,
-      cta: { text: t.hero.slide4.cta, href: localePath("/project/bay-icon-kolatoli") },
-    },
-    {
-      image: "/images/bay-icon-sugandha.png",
-      label: t.hero.slide5.label,
-      headline: t.hero.slide5.headline,
-      description: t.hero.slide5.description,
-      cta: { text: t.hero.slide5.cta, href: localePath("/project/bay-icon-sugandha") },
+      image: "/images/hero-building.png",
+      label: t.hero.slide1.label,
+      headline: t.hero.slide1.headline,
+      description: t.hero.slide1.description,
+      cta: { text: t.hero.slide1.cta, href: localePath("/projects") },
+      ctaSecondary: { text: t.hero.slide1.ctaSecondary, href: localePath("/contact") },
     },
   ];
   const [current, setCurrent] = useState(0);
@@ -103,9 +105,8 @@ export default function HeroSlider() {
       {slides.map((slide, index) => (
         <div
           key={index}
-          className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
-            index === current ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
+          className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${index === current ? "opacity-100 z-10" : "opacity-0 z-0"
+            }`}
           aria-hidden={index !== current}
         >
           {/* Image with Ken Burns */}
@@ -170,7 +171,7 @@ export default function HeroSlider() {
 
                 {/* Description */}
                 <p
-                  className="text-base sm:text-lg text-white/70 max-w-xl leading-relaxed mb-8"
+                  className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed mb-8"
                   style={{
                     opacity: index === current ? 1 : 0,
                     transform:

@@ -9,7 +9,7 @@ const teamMembers = [
     role: "Managing Director",
     image: milon,
     description:
-      "Visionary leader with over 15 years of experience in the real estate industry, driving the company's strategic growth.",
+      "Visionary leader with over 22 years of experience in the real estate industry, driving the company's strategic growth.",
   },
   {
     name: "Abdur Rahman",

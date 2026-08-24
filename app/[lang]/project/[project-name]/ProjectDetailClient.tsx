@@ -11,7 +11,18 @@ import Button from "@/components/ui/Button";
 import PhotoGallery from "@/components/ui/PhotoGallery";
 import VideoGallery from "@/components/ui/VideoGallery";
 import { getProjects } from "@/data/projects";
+import { bayIconMemberships } from "@/data/membership";
 import { useLanguage } from "@/context/LanguageContext";
+
+/* Tier-specific accent colors for the membership cards section */
+const membershipTierColors: Record<string, { gradient: string; badgeBg: string; badgeText: string }> = {
+  Silver: { gradient: "from-[#C0C0C0]/10 to-[#E8E8E8]/5", badgeBg: "bg-[#A8A9AD]/15", badgeText: "text-[#71747A]" },
+  Gold: { gradient: "from-[#D4AF37]/10 to-[#F5E6A3]/5", badgeBg: "bg-[#D4AF37]/15", badgeText: "text-[#9A7B1A]" },
+  Elite: { gradient: "from-[#2C3E50]/10 to-[#4CA1AF]/5", badgeBg: "bg-[#2C3E50]/15", badgeText: "text-[#2C3E50]" },
+  Signature: { gradient: "from-[#6C3483]/10 to-[#A569BD]/5", badgeBg: "bg-[#6C3483]/15", badgeText: "text-[#6C3483]" },
+  Royal: { gradient: "from-[#1B2A6B]/10 to-[#4169E1]/5", badgeBg: "bg-[#1B2A6B]/15", badgeText: "text-[#1B2A6B]" },
+  Icon: { gradient: "from-[#1A1A1A]/10 to-[#C8A96B]/5", badgeBg: "bg-[#1A1A1A]/15", badgeText: "text-[#1A1A1A]" },
+};
 
 interface ProjectDetailClientProps {
   projectName: string;
@@ -279,7 +290,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
                           {language === "bn" ? "আমাদের এক্সক্লুসিভ মেম্বারশিপ ও প্রিমিয়াম সুবিধাগুলো সম্পর্কে বিস্তারিত জানুন।" : "Learn more about our exclusive membership and premium benefits."}
                         </p>
                         <Link
-                          href={localePath("/memberships")}
+                          href={localePath("/membership")}
                           className="inline-flex items-center justify-center w-full px-5 py-3 bg-white text-[#8d6f19] font-body font-bold hover:bg-gray-50 transition-colors"
                         >
                           {language === "bn" ? "মেম্বারশিপ কার্ড দেখুন" : "View Membership Cards"}
@@ -314,6 +325,154 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
         </section>
 
 
+        {/* ── Bay Icon Membership Cards Section ── */}
+        {project.id.includes('bay-icon') && (
+          <section className="section-padding bg-primary relative overflow-hidden">
+            <div className="grain-overlay" />
+            <Container>
+              {/* Header */}
+              <ScrollReveal>
+                <div className="relative z-10 text-center max-w-3xl mx-auto mb-16">
+                  <span className="inline-block text-xs font-body font-semibold tracking-[0.25em] uppercase text-secondary mb-4">
+                    EXCLUSIVE TO BAY ICON
+                  </span>
+                  <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-5">
+                    Discover Our Membership Cards
+                  </h2>
+                  <p className="text-base sm:text-lg text-white/60 leading-relaxed font-body">
+                    Unlock exclusive hospitality privileges with Bay Icon membership — from generous discounts
+                    and complimentary stays to premium referral rewards. Choose the tier that fits your lifestyle.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              {/* Membership Cards Grid */}
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 mb-14">
+                {bayIconMemberships.map((mem, i) => {
+                  const colors = membershipTierColors[mem.name] ?? membershipTierColors.Silver;
+                  return (
+                    <ScrollReveal key={mem.name} delay={i * 80}>
+                      <Link
+                        href={localePath(`/membership/${mem.name.toLowerCase()}`)}
+                        className="group block relative bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-secondary/40 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl overflow-hidden"
+                      >
+                        {/* Card Image */}
+                        <div className={`relative h-[180px] bg-gradient-to-br ${colors.gradient} overflow-hidden`}>
+                          <Image
+                            src={mem.image}
+                            alt={`${mem.name} Membership Card`}
+                            fill
+                            className="object-contain p-3 transition-transform duration-700 group-hover:scale-105"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          />
+                          {/* Badge */}
+                          {mem.badge && (
+                            <span className={`absolute top-3 right-3 text-[10px] font-body font-bold tracking-[0.15em] px-2.5 py-1 border border-white/20 bg-white/10 backdrop-blur-sm text-white/80`}>
+                              {mem.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Content */}
+                        <div className="p-5">
+                          <div className="flex items-baseline justify-between mb-2">
+                            <h3 className="font-heading text-xl font-semibold text-white group-hover:text-secondary transition-colors duration-300">
+                              {mem.name}
+                            </h3>
+                            <span className="text-xl font-heading font-bold text-secondary">${mem.amount}</span>
+                          </div>
+                          <p className="text-xs text-white/50 font-body leading-relaxed mb-4">
+                            {mem.tagline}
+                          </p>
+
+                          {/* Stats Row */}
+                          <div className="grid grid-cols-3 gap-2 mb-4">
+                            <div className="text-center p-2 bg-white/[0.05] border border-white/[0.08] rounded-sm">
+                              <p className="text-[10px] text-white/40 font-body mb-0.5">Discount</p>
+                              <p className="text-sm font-semibold text-secondary font-body">{mem.discount}</p>
+                            </div>
+                            <div className="text-center p-2 bg-white/[0.05] border border-white/[0.08] rounded-sm">
+                              <p className="text-[10px] text-white/40 font-body mb-0.5">Stay</p>
+                              <p className="text-sm font-semibold text-secondary font-body">{mem.stay}</p>
+                            </div>
+                            <div className="text-center p-2 bg-white/[0.05] border border-white/[0.08] rounded-sm">
+                              <p className="text-[10px] text-white/40 font-body mb-0.5">Reward</p>
+                              <p className="text-sm font-semibold text-secondary font-body">{mem.reward}</p>
+                            </div>
+                          </div>
+
+                          {/* CTA */}
+                          <div className="flex items-center justify-between pt-3 border-t border-white/[0.08]">
+                            <span className="text-xs font-body text-white/40">View Details</span>
+                            <span className="inline-flex items-center gap-1.5 text-xs text-secondary font-body font-medium transition-all duration-300 group-hover:gap-2.5">
+                              Explore
+                              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </ScrollReveal>
+                  );
+                })}
+              </div>
+
+              {/* Comparison Table */}
+              <ScrollReveal delay={150}>
+                <div className="relative z-10 overflow-x-auto mb-12">
+                  <table className="w-full min-w-[640px] text-left">
+                    <thead>
+                      <tr className="border-b border-white/15">
+                        <th className="py-4 px-4 text-sm font-body font-semibold text-secondary tracking-wide">Tier</th>
+                        <th className="py-4 px-4 text-sm font-body font-semibold text-secondary tracking-wide">Investment</th>
+                        <th className="py-4 px-4 text-sm font-body font-semibold text-secondary tracking-wide">Discount</th>
+                        <th className="py-4 px-4 text-sm font-body font-semibold text-secondary tracking-wide">Stay</th>
+                        <th className="py-4 px-4 text-sm font-body font-semibold text-secondary tracking-wide">Reward</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {bayIconMemberships.map((mem, i) => (
+                        <tr
+                          key={mem.name}
+                          className={`border-b border-white/8 transition-colors duration-300 hover:bg-white/5 ${i === bayIconMemberships.length - 1 ? "border-b-0" : ""}`}
+                        >
+                          <td className="py-3.5 px-4">
+                            <Link
+                              href={localePath(`/membership/${mem.name.toLowerCase()}`)}
+                              className="font-heading text-base font-semibold text-white hover:text-secondary transition-colors"
+                            >
+                              {mem.name}
+                            </Link>
+                          </td>
+                          <td className="py-3.5 px-4 text-sm font-body text-white/70">${mem.amount}</td>
+                          <td className="py-3.5 px-4 text-sm font-body text-white/70">{mem.discount}</td>
+                          <td className="py-3.5 px-4 text-sm font-body text-white/70">{mem.stay}</td>
+                          <td className="py-3.5 px-4 text-sm font-body text-white/70">{mem.reward}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </ScrollReveal>
+
+              {/* CTA */}
+              <ScrollReveal delay={200}>
+                <div className="relative z-10 text-center">
+                  <Link
+                    href={localePath("/membership")}
+                    className="inline-flex items-center gap-3 px-10 py-4 bg-secondary text-primary-dark font-body font-bold text-sm tracking-wide hover:bg-secondary-light transition-all duration-300 hover:gap-4"
+                  >
+                    Explore All Memberships
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
+                </div>
+              </ScrollReveal>
+            </Container>
+          </section>
+        )}
 
         {/* Related Projects */}
         {relatedProjects.length > 0 && (
