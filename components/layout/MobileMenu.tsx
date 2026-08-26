@@ -1,18 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import { useLanguage } from "@/context/LanguageContext";
+import { CompanyData } from "@/data/projects";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   links: { label: string; href: string }[];
+  companies: CompanyData[];
 }
 
-export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
-  const { t, getAlternateLocalePath } = useLanguage();
+export default function MobileMenu({ isOpen, onClose, links, companies }: MobileMenuProps) {
+  const { t, getAlternateLocalePath, localePath } = useLanguage();
+  const [expandedProjects, setExpandedProjects] = useState(false);
+  const [expandedCompany, setExpandedCompany] = useState<string | null>(null);
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -86,22 +90,102 @@ export default function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) 
           </div>
 
           {/* Links */}
-          <nav className="flex flex-col gap-1 flex-1">
-            {links.map((link, index) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={onClose}
-                className="text-2xl font-heading font-semibold text-foreground py-3 border-b border-border/50 transition-colors duration-300 hover:text-secondary"
-                style={{
-                  opacity: isOpen ? 1 : 0,
-                  transform: isOpen ? "translateX(0)" : "translateX(20px)",
-                  transition: `opacity 0.4s ease ${index * 0.05 + 0.2}s, transform 0.4s ease ${index * 0.05 + 0.2}s, color 0.3s ease`,
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav className="flex flex-col gap-1 flex-1 overflow-y-auto pr-2 pb-4">
+            {links.map((link, index) => {
+              if (link.label === t.nav.projects) {
+                return (
+                  <div
+                    key={link.href}
+                    className="border-b border-border/50"
+                    style={{
+                      opacity: isOpen ? 1 : 0,
+                      transform: isOpen ? "translateX(0)" : "translateX(20px)",
+                      transition: `opacity 0.4s ease ${index * 0.05 + 0.2}s, transform 0.4s ease ${index * 0.05 + 0.2}s`,
+                    }}
+                  >
+                    <button
+                      onClick={() => setExpandedProjects(!expandedProjects)}
+                      className="w-full text-left text-2xl font-heading font-semibold text-foreground py-3 transition-colors duration-300 hover:text-secondary flex justify-between items-center"
+                    >
+                      {link.label}
+                      <svg
+                        className={`w-5 h-5 transition-transform duration-300 ${expandedProjects ? "rotate-180" : ""}`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    
+                    {/* Companies List */}
+                    {expandedProjects && (
+                      <div className="flex flex-col gap-1 pl-4 pb-2">
+                        {companies.map(company => (
+                          <div key={company.id} className="flex flex-col">
+                            <button
+                              onClick={() => {
+                                if (company.projects.length > 0) {
+                                  setExpandedCompany(expandedCompany === company.id ? null : company.id);
+                                } else {
+                                  onClose();
+                                  window.location.href = localePath(`/projects#${company.id}`);
+                                }
+                              }}
+                              className="w-full text-left text-lg font-heading font-medium text-foreground py-2 transition-colors hover:text-secondary flex justify-between items-center"
+                            >
+                              <span className="truncate pr-2">{company.name}</span>
+                              {company.projects.length > 0 && (
+                                <svg
+                                  className={`w-4 h-4 text-foreground-muted transition-transform duration-300 flex-shrink-0 ${expandedCompany === company.id ? "rotate-180" : ""}`}
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                >
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                </svg>
+                              )}
+                            </button>
+                            
+                            {/* Projects List */}
+                            {company.projects.length > 0 && expandedCompany === company.id && (
+                              <div className="flex flex-col gap-1 pl-4 pb-1 border-l-2 border-primary/20 ml-1">
+                                {company.projects.map(project => (
+                                  <Link
+                                    key={project.id}
+                                    href={localePath(`/project/${project.id}`)}
+                                    onClick={onClose}
+                                    className="text-base text-foreground-muted py-1.5 transition-colors hover:text-primary truncate"
+                                  >
+                                    {project.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={onClose}
+                  className="text-2xl font-heading font-semibold text-foreground py-3 border-b border-border/50 transition-colors duration-300 hover:text-secondary"
+                  style={{
+                    opacity: isOpen ? 1 : 0,
+                    transform: isOpen ? "translateX(0)" : "translateX(20px)",
+                    transition: `opacity 0.4s ease ${index * 0.05 + 0.2}s, transform 0.4s ease ${index * 0.05 + 0.2}s, color 0.3s ease`,
+                  }}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
             {/* Language Switch */}
             <Link

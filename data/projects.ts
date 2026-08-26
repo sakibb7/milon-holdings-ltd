@@ -173,6 +173,7 @@ export interface ProjectBrochure {
 export interface ProjectData {
   id: string;
   name: string;
+  company: string;
   category: string;
   location: string;
   description: string;
@@ -192,6 +193,13 @@ export interface ProjectData {
   videos?: ProjectVideo[];
 }
 
+export interface CompanyData {
+  id: string;
+  name: string;
+  nameBn: string;
+  projects: ProjectData[];
+}
+
 export const getProjects = (language: "en" | "bn"): ProjectData[] => {
   const isBn = language === "bn";
 
@@ -199,6 +207,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
     {
       id: "pushpodhara",
       name: isBn ? "পুস্পধারা ইকো সিটি" : "Pushpo Eco City",
+      company: "pushpodhara-properties",
       category: isBn ? "আবাসিক প্রকল্প" : "Residential Project",
       location: isBn ? "ঢাকা" : "Dhaka",
       description: isBn
@@ -218,7 +227,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
         "আধুনিক সিকিউরিটি ডিভাইস সহ নিরাপত্তা গেইট",
         "ফায়ার সেফটি সিস্টেম",
         "মালিক ও অতিথিদের জন্য প্রশস্ত পার্কিং স্পেস",
-        "বাগান, ফ্যামিলি মিনি-জু এবং শিশুদের খেলার জায়গা",
+        "বাগান, ফ্যামিলি মিনি-জু এবং শিশুদের খেলার জায়গা",
         "লন টেনিস, ভলিবল, বাস্কেটবল ও ব্যাডমিন্টন কোর্ট",
         "আধুনিক লিফট",
         "সানবাথ সুবিধা সহ সুইমিং পুল",
@@ -382,6 +391,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
     {
       id: "dhaka-western-valley",
       name: isBn ? "ঢাকা ওয়েস্টার্ন ভ্যালি" : "Dhaka Western Valley",
+      company: "goldeneye-developers",
       category: isBn ? "জমি উন্নয়ন" : "Land Development",
       location: isBn ? "মীরপুর বেড়িবাঁধ সংলগ্ন, ঢাকা" : "Mirpur Beribadh, Dhaka",
       description: isBn
@@ -472,6 +482,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
     {
       id: "bay-icon-kolatoli",
       name: isBn ? "দ্য বে আইকন (কলাতলী)" : "Bay Icon (Kolatoli)",
+      company: "bay-icon-hotel-resort",
       category: isBn ? "হোটেল ও রিসোর্ট বিনিয়োগ" : "Hotel & Resort Investment",
       location: isBn ? "কলাতলী, কক্সবাজার" : "Kolatoli, Cox's Bazar",
       description: isBn
@@ -558,13 +569,14 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
     {
       id: "bay-icon-sugandha",
       name: isBn ? "দ্য বে আইকন (সুগন্ধা)" : "Bay Icon (Sugandha)",
+      company: "bay-icon-hotel-resort",
       category: isBn ? "হোটেল ও রিসোর্ট বিনিয়োগ" : "Hotel & Resort Investment",
-      location: isBn ? "সুগন্ধা পয়েন্ট, কক্সবাজার" : "Sugandha Point, Cox's Bazar",
+      location: isBn ? "সুগন্ধা পয়েন্ট, কক্সবাজার" : "Sugandha Point, Cox's Bazar",
       description: isBn
-        ? "কক্সবাজারের সুগন্ধা পয়েন্টে ৫-তারকা আন্তর্জাতিক মানের হোটেল ও রিসোর্ট। নিরাপদ ও লাভজনক বিনিয়োগের সুযোগ।"
+        ? "কক্সবাজারের সুগন্ধা পয়েন্টে ৫-তারকা আন্তর্জাতিক মানের হোটেল ও রিসোর্ট। নিরাপদ ও লাভজনক বিনিয়োগের সুযোগ।"
         : "5-star international standard hotel and resort at Sugandha Point, Cox's Bazar. Safe and profitable investment opportunity.",
       longDescription: isBn
-        ? "দ্য বে আইকন ইন্টারন্যাশনাল হোটেল অ্যান্ড রিসোর্ট (সুগন্ধা) — কক্সবাজারের অন্যতম জনপ্রিয় সুগন্ধা পয়েন্টে অবস্থিত প্রিমিয়াম হসপিটালিটি প্রকল্প। আইনগত নিরাপত্তা, প্রিমিয়াম রিটার্ন এবং আজীবন হালাল আয়ের সুযোগ। শেয়ার সম্পূর্ণ হস্তান্তরযোগ্য ও পুনঃবিক্রয়যোগ্য। দ্রুত বর্ধনশীল পর্যটন এলাকায় সেরা বিনিয়োগের সুযোগ।"
+        ? "দ্য বে আইকন ইন্টারন্যাশনাল হোটেল অ্যান্ড রিসোর্ট (সুগন্ধা) — কক্সবাজারের অন্যতম জনপ্রিয় সুগন্ধা পয়েন্টে অবস্থিত প্রিমিয়াম হসপিটালিটি প্রকল্প। আইনগত নিরাপত্তা, প্রিমিয়াম রিটার্ন এবং আজীবন হালাল আয়ের সুযোগ। শেয়ার সম্পূর্ণ হস্তান্তরযোগ্য ও পুনঃবিক্রয়যোগ্য। দ্রুত বর্ধনশীল পর্যটন এলাকায় সেরা বিনিয়োগের সুযোগ।"
         : "The Bay Icon International Hotel and Resort (Sugandha) — a premium hospitality project located at the popular Sugandha Point in Cox's Bazar. Offers legal security, premium returns, and a lifetime halal income opportunity. Shares are fully transferable and resalable. The best investment opportunity in a rapidly growing tourist area.",
       price: isBn ? "প্রতি বর্গফুট ৪০,০০০ টাকা" : "BDT 40,000 per SFT",
       status: isBn ? "চলমান" : "Ongoing",
@@ -609,7 +621,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
       ],
       projectInfo: isBn ? [
         { label: "প্রকল্পের ধরণ", value: "৫-তারকা হোটেল ও রিসোর্ট" },
-        { label: "অবস্থান", value: "সুগন্ধা পয়েন্ট, কক্সবাজার" },
+        { label: "অবস্থান", value: "সুগন্ধা পয়েন্ট, কক্সবাজার" },
         { label: "অবস্থা", value: "চলমান" },
       ] : [
         { label: "Project Type", value: "5-Star Hotel & Resort" },
@@ -623,4 +635,27 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
       videos: [],
     },
   ];
+};
+
+/**
+ * Returns projects grouped by parent company, in the client's desired display order.
+ * Companies with no projects yet (e.g. Pushpo Homes) appear with an empty array.
+ */
+export const getProjectsByCompany = (language: "en" | "bn"): CompanyData[] => {
+  const isBn = language === "bn";
+  const allProjects = getProjects(language);
+
+  const companyOrder: { id: string; name: string; nameBn: string }[] = [
+    { id: "goldeneye-developers", name: "Goldeneye Developers Ltd.", nameBn: "গোল্ডেনআই ডেভেলপার্স লিমিটেড" },
+    { id: "pushpodhara-properties", name: "Pushpodhara Properties Ltd.", nameBn: "পুস্পধারা প্রপার্টিজ লিমিটেড" },
+    { id: "pushpo-homes", name: "Pushpo Homes Ltd.", nameBn: "পুস্পো হোমস লিমিটেড" },
+    { id: "bay-icon-hotel-resort", name: "The Bay Icon Hotel & Resort Ltd.", nameBn: "দ্য বে আইকন হোটেল অ্যান্ড রিসোর্ট লিমিটেড" },
+  ];
+
+  return companyOrder.map((company) => ({
+    id: company.id,
+    name: isBn ? company.nameBn : company.name,
+    nameBn: company.nameBn,
+    projects: allProjects.filter((p) => p.company === company.id),
+  }));
 };

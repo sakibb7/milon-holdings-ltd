@@ -5,13 +5,15 @@ import Link from "next/link";
 import MobileMenu from "./MobileMenu";
 
 import { useLanguage } from "@/context/LanguageContext";
+import { getProjectsByCompany } from "@/data/projects";
 import Image from "next/image";
 import fav from "@/public/fav.png"
 
 export default function Header() {
   const [scrolled] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { t, localePath, getAlternateLocalePath } = useLanguage();
+  const { language, t, localePath, getAlternateLocalePath } = useLanguage();
+  const companies = getProjectsByCompany(language as "en" | "bn");
 
   const navLinks = [
     { label: t.nav.home, href: localePath("/") },
@@ -76,17 +78,65 @@ export default function Header() {
             </div>
 
             {/* Desktop Navigation */}
-            <div className={`hidden lg:flex items-center gap-8  ${scrolled ? "" : "bg-[#1E293B] px-12 rounded-full"}`}>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-body font-medium tracking-wide transition-colors duration-300 hover:text-[#D4AF37] ${scrolled ? "text-[#1E293B]" : "text-white drop-shadow-md"
-                    }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            <div className={`hidden lg:flex items-center gap-8 h-full ${scrolled ? "" : "bg-[#1E293B] px-12 rounded-full"}`}>
+              {navLinks.map((link) => {
+                if (link.label === t.nav.projects) {
+                  return (
+                    <div key={link.href} className="relative group h-full flex items-center">
+                      <Link
+                        href={link.href}
+                        className={`text-sm font-body font-medium tracking-wide transition-colors duration-300 hover:text-[#D4AF37] py-4 ${scrolled ? "text-[#1E293B]" : "text-white drop-shadow-md"
+                          }`}
+                      >
+                        {link.label}
+                      </Link>
+                      
+                      {/* Companies Dropdown */}
+                      <div className="absolute top-[100%] left-0 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <div className="bg-white shadow-xl border border-border/50 rounded-sm overflow-visible">
+                          {companies.map(company => (
+                            <div key={company.id} className="relative group/company">
+                              <Link href={localePath(`/projects#${company.id}`)} className="block px-4 py-3 text-sm text-foreground hover:text-primary hover:bg-primary/5 transition-colors flex justify-between items-center border-b border-border/50 last:border-0">
+                                <span className="truncate pr-2">{company.name}</span>
+                                {company.projects.length > 0 && (
+                                  <svg className="w-4 h-4 text-foreground-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                  </svg>
+                                )}
+                              </Link>
+                              
+                              {/* Projects Dropdown (Nested) */}
+                              {company.projects.length > 0 && (
+                                <div className="absolute top-0 left-full pl-0 w-72 opacity-0 invisible group-hover/company:opacity-100 group-hover/company:visible transition-all duration-300 z-50">
+                                  <div className="bg-white shadow-xl border border-border/50 rounded-sm overflow-hidden ml-1">
+                                    {company.projects.map(project => (
+                                      <Link key={project.id} href={localePath(`/project/${project.id}`)} className="block px-4 py-3 text-sm text-foreground hover:text-primary hover:bg-primary/5 transition-colors border-b border-border/50 last:border-0">
+                                        <span className="block truncate font-medium">{project.name}</span>
+                                        <span className="block text-xs text-foreground-muted truncate mt-0.5">{project.location}</span>
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`text-sm font-body font-medium tracking-wide transition-colors duration-300 hover:text-[#D4AF37] ${scrolled ? "text-[#1E293B]" : "text-white drop-shadow-md"
+                      }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Desktop CTA & Language Toggle */}
@@ -144,6 +194,7 @@ export default function Header() {
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
         links={navLinks}
+        companies={companies}
       />
     </>
   );
