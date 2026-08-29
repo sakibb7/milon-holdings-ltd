@@ -641,18 +641,28 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
  * Returns projects grouped by parent company, in the client's desired display order.
  * Companies with no projects yet (e.g. Pushpo Homes) appear with an empty array.
  */
+const companyDirectory: { id: string; name: string; nameBn: string }[] = [
+  { id: "goldeneye-developers", name: "Goldeneye Developers Ltd.", nameBn: "গোল্ডেনআই ডেভেলপার্স লিমিটেড" },
+  { id: "pushpodhara-properties", name: "Pushpodhara Properties Ltd.", nameBn: "পুস্পধারা প্রপার্টিজ লিমিটেড" },
+  { id: "pushpo-homes", name: "Pushpo Homes Ltd.", nameBn: "পুস্পো হোমস লিমিটেড" },
+  { id: "bay-icon-hotel-resort", name: "The Bay Icon Hotel & Resort Ltd.", nameBn: "দ্য বে আইকন হোটেল অ্যান্ড রিসোর্ট লিমিটেড" },
+];
+
+/**
+ * Returns the display name of a parent company given its ID.
+ */
+export const getCompanyName = (companyId: string, language: "en" | "bn"): string => {
+  const isBn = language === "bn";
+  const company = companyDirectory.find((c) => c.id === companyId);
+  if (!company) return "";
+  return isBn ? company.nameBn : company.name;
+};
+
 export const getProjectsByCompany = (language: "en" | "bn"): CompanyData[] => {
   const isBn = language === "bn";
   const allProjects = getProjects(language);
 
-  const companyOrder: { id: string; name: string; nameBn: string }[] = [
-    { id: "goldeneye-developers", name: "Goldeneye Developers Ltd.", nameBn: "গোল্ডেনআই ডেভেলপার্স লিমিটেড" },
-    { id: "pushpodhara-properties", name: "Pushpodhara Properties Ltd.", nameBn: "পুস্পধারা প্রপার্টিজ লিমিটেড" },
-    { id: "pushpo-homes", name: "Pushpo Homes Ltd.", nameBn: "পুস্পো হোমস লিমিটেড" },
-    { id: "bay-icon-hotel-resort", name: "The Bay Icon Hotel & Resort Ltd.", nameBn: "দ্য বে আইকন হোটেল অ্যান্ড রিসোর্ট লিমিটেড" },
-  ];
-
-  return companyOrder.map((company) => ({
+  return companyDirectory.map((company) => ({
     id: company.id,
     name: isBn ? company.nameBn : company.name,
     nameBn: company.nameBn,

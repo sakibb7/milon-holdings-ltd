@@ -10,7 +10,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Button from "@/components/ui/Button";
 import PhotoGallery from "@/components/ui/PhotoGallery";
 import VideoGallery from "@/components/ui/VideoGallery";
-import { getProjects } from "@/data/projects";
+import { getProjects, getCompanyName } from "@/data/projects";
 import { bayIconMemberships } from "@/data/membership";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -124,6 +124,12 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight max-w-3xl">
               {project.name}
             </h1>
+
+            <p className="mt-2 text-sm sm:text-base font-body text-white/50 flex items-center gap-2 flex-wrap">
+              <span className="text-white/25">—</span>
+              <span className="italic">a product of</span>
+              <span className="font-semibold text-secondary not-italic">{getCompanyName(project.company, language as "en" | "bn")}</span>
+            </p>
 
             <p className="mt-3 text-base sm:text-lg text-white/60 flex items-center gap-2 font-body">
               <svg

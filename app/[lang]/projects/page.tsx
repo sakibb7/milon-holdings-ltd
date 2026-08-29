@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import PageBanner from "@/components/ui/PageBanner";
 import Container from "@/components/ui/Container";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { getProjectsByCompany } from "@/data/projects";
+import { getProjectsByCompany, getCompanyName } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ProjectsPage() {
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
                     {/* Company Header */}
                     <div className="mb-10">
                       <div className="flex items-center gap-4 mb-3">
-                        {/* Building icon */}
+
                         <div className="flex-shrink-0 w-10 h-10 bg-primary/10 flex items-center justify-center rounded-sm">
                           <svg
                             className="w-5 h-5 text-primary"
@@ -58,7 +58,7 @@ export default function ProjectsPage() {
                           {company.name}
                         </h2>
                       </div>
-                      {/* Gold accent line */}
+
                       <div className="ml-14 h-[2px] bg-gradient-to-r from-primary/60 via-primary/20 to-transparent max-w-md" />
                     </div>
 
@@ -92,9 +92,14 @@ export default function ProjectsPage() {
 
                               {/* Content */}
                               <div className="p-6 lg:p-8">
-                                <h3 className="font-heading text-2xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
+                                <h3 className="font-heading text-2xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                                   {project.name}
                                 </h3>
+                                <p className="text-xs font-body text-foreground-muted/70 mb-2 flex items-center gap-1.5 flex-wrap">
+                                  <span className="text-foreground-muted/40">—</span>
+                                  <span className="italic">a product of</span>
+                                  <span className="font-semibold text-secondary-dark not-italic">{getCompanyName(project.company, language as "en" | "bn")}</span>
+                                </p>
                                 <p className="text-sm text-foreground-muted flex items-center gap-1.5 mb-3">
                                   <svg
                                     className="w-3.5 h-3.5 flex-shrink-0"
