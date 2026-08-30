@@ -641,7 +641,7 @@ export const getProjects = (language: "en" | "bn"): ProjectData[] => {
  * Returns projects grouped by parent company, in the client's desired display order.
  * Companies with no projects yet (e.g. Pushpo Homes) appear with an empty array.
  */
-const companyDirectory: { id: string; name: string; nameBn: string }[] = [
+export const companyDirectory: { id: string; name: string; nameBn: string }[] = [
   { id: "goldeneye-developers", name: "Goldeneye Developers Ltd.", nameBn: "গোল্ডেনআই ডেভেলপার্স লিমিটেড" },
   { id: "pushpodhara-properties", name: "Pushpodhara Properties Ltd.", nameBn: "পুস্পধারা প্রপার্টিজ লিমিটেড" },
   { id: "pushpo-homes", name: "Pushpo Homes Ltd.", nameBn: "পুস্পো হোমস লিমিটেড" },

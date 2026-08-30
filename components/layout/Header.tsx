@@ -41,7 +41,7 @@ export default function Header() {
       >
         <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <nav
-            className="flex items-center justify-between py-3 sm:py-5"
+            className="flex items-center justify-between py-1"
             aria-label="Main navigation"
           >
             {/* Logo */}
@@ -122,7 +122,7 @@ export default function Header() {
                                 }
                               }}
                             >
-                              <Link href={localePath(`/projects#${company.id}`)} className="block px-4 py-3 text-sm text-foreground hover:text-primary hover:bg-primary/5 transition-colors justify-between items-center border-b border-border/50 last:border-0">
+                              <Link href={localePath(`/projects#${company.id}`)} className="flex px-4 py-3 text-sm text-foreground hover:text-primary hover:bg-primary/5 transition-colors justify-between items-center border-b border-border/50 last:border-0">
                                 <span className="truncate pr-2">{company.name}</span>
                                 {company.projects.length > 0 && (
                                   <svg className="w-4 h-4 text-foreground-muted transition-transform duration-300 dropdown-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">

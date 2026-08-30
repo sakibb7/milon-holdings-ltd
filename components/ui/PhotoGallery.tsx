@@ -10,11 +10,17 @@ import { ProjectGalleryPhoto } from '@/data/projects';
 
 interface PhotoGalleryProps {
   photos: ProjectGalleryPhoto[];
+  /** Number of images to show initially. Shows all if omitted. */
+  initialCount?: number;
 }
 
-export default function PhotoGallery({ photos }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos, initialCount }: PhotoGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+
+  const hasMore = initialCount !== undefined && photos.length > initialCount;
+  const visiblePhotos = hasMore && !showAll ? photos.slice(0, initialCount) : photos;
 
   useEffect(() => {
     setMounted(true);
@@ -58,7 +64,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {photos.map((photo, i) => {
+        {visiblePhotos.map((photo, i) => {
           const src = 'src' in photo ? photo.src : photo;
           const alt = 'alt' in photo ? photo.alt : `Gallery Image ${i + 1}`;
           return (
@@ -78,6 +84,32 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
           );
         })}
       </div>
+
+      {/* Show More / Show Less */}
+      {hasMore && (
+        <div className="flex justify-center mt-6">
+          <button
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-body font-semibold tracking-wide text-secondary border border-secondary/40 hover:bg-secondary/10 transition-all duration-300 rounded-lg"
+          >
+            {showAll ? (
+              <>
+                Show Less
+                <svg className="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </>
+            ) : (
+              <>
+                Show More ({photos.length - initialCount!} more)
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </>
+            )}
+          </button>
+        </div>
+      )}
 
       {mounted && createPortal(
         <AnimatePresence>

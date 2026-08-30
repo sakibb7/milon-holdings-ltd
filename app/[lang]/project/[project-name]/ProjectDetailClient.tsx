@@ -61,7 +61,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
 
           <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-20 pt-32 sm:pt-40">
             {/* Breadcrumbs */}
-            <nav aria-label="Breadcrumb" className="mb-5">
+            {/* <nav aria-label="Breadcrumb" className="mb-5">
               <ol className="flex items-center gap-2 text-sm font-body text-white/50">
                 <li className="flex items-center gap-2">
                   <Link
@@ -109,7 +109,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
                   <span className="text-white/80">{project.name}</span>
                 </li>
               </ol>
-            </nav>
+            </nav> */}
 
             {/* Category & Status */}
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -260,7 +260,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
                       <h3 className="font-heading text-2xl font-semibold text-foreground mb-6">
                         {language === "bn" ? "গ্যালারি" : "Photo Gallery"}
                       </h3>
-                      <PhotoGallery photos={project.gallery} />
+                      <PhotoGallery photos={project.gallery} initialCount={6} />
                     </div>
                   </ScrollReveal>
                 )}
@@ -481,7 +481,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
         )}
 
         {/* Related Projects */}
-        {relatedProjects.length > 0 && (
+        {/* {relatedProjects.length > 0 && (
           <section className="section-padding bg-surface">
             <Container>
               <ScrollReveal>
@@ -545,7 +545,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
               </div>
             </Container>
           </section>
-        )}
+        )} */}
       </main>
       <Footer />
     </>
