@@ -5,12 +5,13 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
-import { getProjects } from "@/data/projects";
+import { getProjects, getCompanyName } from "@/data/projects";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function FeaturedProjects() {
   const { t, language, localePath } = useLanguage();
-  const projects = getProjects(language).slice(0, 3);
+  const isBn = language === "bn";
+  const projects = getProjects(language).slice(0, 4);
 
   return (
     <section className="section-padding bg-surface" id="projects">
@@ -23,52 +24,53 @@ export default function FeaturedProjects() {
           />
         </ScrollReveal>
 
-        {/* Asymmetric grid */}
+        {/* Projects Grid */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projects.map((project, index) => (
-            <ScrollReveal
-              key={project.name}
-              delay={index * 100}
-              className={index === 0 ? "md:col-span-2" : ""}
-            >
+            <ScrollReveal key={project.id} delay={index * 80}>
               <Link
-                href={localePath(project.href)}
-                className={`group block relative overflow-hidden bg-white border border-border/50 hover:border-secondary/30 transition-all duration-500 ${index === 0 ? "grid grid-cols-1 lg:grid-cols-2" : ""
-                  }`}
+                href={localePath(`/project/${project.id}`)}
+                className="group block relative overflow-hidden bg-white border border-border/50 hover:border-secondary/30 transition-all duration-500"
               >
                 {/* Image */}
-                <div
-                  className={`relative overflow-hidden ${index === 0 ? "h-[280px] lg:h-full lg:min-h-[420px]" : "h-[240px]"
-                    }`}
-                >
+                <div className="relative h-[260px] overflow-hidden">
                   <Image
                     src={project.image}
                     alt={project.name}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes={
-                      index === 0
-                        ? "(max-width: 1024px) 100vw, 50vw"
-                        : "(max-width: 768px) 100vw, 50vw"
-                    }
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   {/* Status badge */}
                   <span className="absolute top-4 left-4 bg-primary/90 text-white text-xs font-body font-medium px-3 py-1.5 tracking-wide">
                     {project.status}
                   </span>
+                  {/* Category badge */}
+                  <span className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-primary text-xs font-body font-semibold px-3 py-1.5 tracking-wide">
+                    {project.category}
+                  </span>
                 </div>
 
                 {/* Content */}
-                <div className="p-6 lg:p-8 flex flex-col justify-center">
-                  <span className="text-xs font-body font-semibold tracking-[0.2em] text-secondary uppercase">
-                    {project.category}
-                  </span>
-                  <h3 className="font-heading text-2xl lg:text-3xl font-semibold text-foreground mt-2 mb-2">
+                <div className="p-6 lg:p-8">
+                  <h3 className="font-heading text-2xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                     {project.name}
                   </h3>
+                  <p className="text-xs font-body text-foreground-muted/70 mb-2 flex items-center gap-1.5 flex-wrap">
+                    <span className="text-foreground-muted/40">—</span>
+                    <span className="italic">
+                      {isBn ? "একটি পণ্য" : "a product of"}
+                    </span>
+                    <span className="font-semibold text-secondary-dark not-italic">
+                      {getCompanyName(
+                        project.company,
+                        language as "en" | "bn"
+                      )}
+                    </span>
+                  </p>
                   <p className="text-sm text-foreground-muted flex items-center gap-1.5 mb-3">
                     <svg
-                      className="w-3.5 h-3.5"
+                      className="w-3.5 h-3.5 flex-shrink-0"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -87,10 +89,10 @@ export default function FeaturedProjects() {
                     </svg>
                     {project.location}
                   </p>
-                  <p className="text-sm text-foreground-muted leading-relaxed mb-4">
+                  <p className="text-sm text-foreground-muted leading-relaxed mb-4 line-clamp-2">
                     {project.description}
                   </p>
-                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                  <div className="flex items-center justify-between pt-4 border-t border-border/50">
                     <span className="text-base font-semibold text-primary">
                       {project.price}
                     </span>
