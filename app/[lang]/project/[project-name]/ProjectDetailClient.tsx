@@ -127,7 +127,7 @@ export default function ProjectDetailClient({ projectName }: ProjectDetailClient
 
             <p className="mt-2 text-sm sm:text-base font-body text-white/50 flex items-center gap-2 flex-wrap">
               <span className="text-white/25">—</span>
-              <span className="italic">a product of</span>
+              <span className="italic">a project of</span>
               <span className="font-semibold text-secondary not-italic">{getCompanyName(project.company, language as "en" | "bn")}</span>
             </p>
 

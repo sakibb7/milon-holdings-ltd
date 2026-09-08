@@ -178,7 +178,7 @@ export default function ProjectsPage() {
                         <p className="text-xs font-body text-foreground-muted/70 mb-2 flex items-center gap-1.5 flex-wrap">
                           <span className="text-foreground-muted/40">—</span>
                           <span className="italic">
-                            {isBn ? "একটি পণ্য" : "a product of"}
+                            {isBn ? "একটি প্রকল্প" : "a project of"}
                           </span>
                           <span className="font-semibold text-secondary-dark not-italic">
                             {getCompanyName(
