@@ -60,8 +60,8 @@ export default function Header() {
             </Link> */}
             <div className="flex items-center gap-3">
               <Link href={localePath("/")} className="flex items-center gap-2 justify-start">
-                <Image src={fav} alt="Logo" className="w-8" />
-                <span
+                <Image src={fav} alt="Logo" className="w-24 lg:w-28" />
+                {/* <span
 
                   className={`font-heading text-xl pt-1 sm:text-2xl font-bold tracking-wider transition-colors duration-300 ${scrolled ? "text-[#1E293B]" : "text-[#1E293B]"
                     }`}
@@ -73,7 +73,7 @@ export default function Header() {
                   >
                     HOLDINGS
                   </span>
-                </span>
+                </span> */}
               </Link>
             </div>
 
